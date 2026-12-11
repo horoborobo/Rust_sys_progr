@@ -1,0 +1,29 @@
+# ---------------------------------------------------------------
+# Build artifacts (never commit). Sources and configs are kept.
+# ---------------------------------------------------------------
+target/
+**/target/
+bin/
+**/bin/
+
+# Rust / linker debug and crash dumps
+*.pdb
+*.stackdump
+
+# Proj5 verbose build logs
+out_*.txt
+
+# ---------------------------------------------------------------
+# Local environment overrides (machine-specific toolchain paths)
+# ---------------------------------------------------------------
+env.local.bat
+
+# ---------------------------------------------------------------
+# Secrets (never commit). Gate token file, if ever used.
+# ---------------------------------------------------------------
+.gh.credentials
+
+# ---------------------------------------------------------------
+# NOTE: Build_tools/*.zip (rust.zip, MinGW.zip) are intentionally
+# committed, so they are NOT ignored here.
+# ---------------------------------------------------------------

@@ -1,0 +1,9 @@
+/target
+/src_host_rust/target
+/src_hook/target
+/src_hook_host_rust/target
+/src_host_dll_rust/target
+/src_demo_rust/target
+*.pdb
+/env.local.bat
+/out_*.txt

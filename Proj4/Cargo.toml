@@ -1,0 +1,21 @@
+[package]
+name = "proj4"
+version = "0.1.0"
+edition = "2024"
+description = "WinAPI logging DLL with no external crates"
+publish = false
+
+[lib]
+name = "proj4"
+crate-type = ["cdylib"]
+
+[dependencies]
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+panic = "abort"

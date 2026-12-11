@@ -1,0 +1,8 @@
+# Cargo configuration for the portable Windows GNU toolchain.
+# The actual tool paths are provided by env.bat (PATH + linker variables).
+
+[build]
+target = "x86_64-pc-windows-gnu"
+
+[target.x86_64-pc-windows-gnu]
+linker = "gcc"

@@ -1,0 +1,21 @@
+[package]
+name = "host_dll_rust"
+version = "0.1.0"
+edition = "2024"
+description = "Host DLL (Rust) that logs proj5.dll and hooks WinExec via proj5_hook.dll"
+publish = false
+
+[lib]
+name = "host_dll_rust"
+crate-type = ["cdylib"]
+
+[dependencies]
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+panic = "abort"

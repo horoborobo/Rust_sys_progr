@@ -1,0 +1,108 @@
+@echo off
+setlocal EnableExtensions
+pushd "%~dp0"
+
+call "%~dp0env.bat"
+if errorlevel 1 goto :env_fail
+
+set "ACTION=%~1"
+if "%ACTION%"=="" set "ACTION=build"
+
+if /I "%ACTION%"=="debug"   set "ACTION=build"
+if /I "%ACTION%"=="build"   goto :build
+if /I "%ACTION%"=="release" goto :release
+if /I "%ACTION%"=="run"     goto :run
+if /I "%ACTION%"=="test"    goto :test
+if /I "%ACTION%"=="fmt"     goto :fmt
+if /I "%ACTION%"=="clippy"  goto :clippy
+if /I "%ACTION%"=="clean"   goto :clean
+if /I "%ACTION%"=="doctor"  goto :doctor
+if /I "%ACTION%"=="help"    goto :help
+if /I "%ACTION%"=="--help"  goto :help
+if /I "%ACTION%"=="-h"      goto :help
+
+echo [build] Unknown command: %ACTION%
+echo.
+goto :help
+
+:build
+echo [build] Debug build...
+cargo build
+goto :finish
+
+:release
+echo [build] Release build...
+cargo build --release
+goto :finish
+
+:run
+echo [build] Running...
+cargo run
+goto :finish
+
+:test
+echo [build] Running tests...
+cargo test
+goto :finish
+
+:fmt
+echo [build] Formatting sources...
+cargo fmt --all
+goto :finish
+
+:clippy
+echo [build] Running clippy...
+cargo clippy --all-targets
+goto :finish
+
+:clean
+echo [build] Cleaning target directory...
+cargo clean
+goto :finish
+
+:doctor
+echo [doctor] Rust + MinGW toolchain
+echo.
+where cargo
+where rustc
+where gcc
+echo.
+cargo --version
+rustc --version
+gcc --version | findstr /I "gcc"
+echo.
+echo [doctor] sysroot:
+rustc --print sysroot
+goto :finish
+
+:help
+echo Usage: build.bat [command]
+echo.
+echo Commands:
+echo   build     Debug build (default)
+echo   release   Release build
+echo   run       Build and run
+echo   test      Run tests
+echo   fmt       Format sources with rustfmt
+echo   clippy    Run clippy lints
+echo   clean     Remove target directory
+echo   doctor    Show toolchain paths and versions
+echo   help      Show this help
+echo.
+goto :finish
+
+:finish
+set "CODE=%ERRORLEVEL%"
+if "%CODE%"=="0" (
+    echo.
+    echo [build] OK
+) else (
+    echo.
+    echo [build] FAILED, exit code %CODE%
+)
+popd
+endlocal & exit /b %CODE%
+
+:env_fail
+popd
+endlocal & exit /b 1

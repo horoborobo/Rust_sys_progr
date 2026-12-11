@@ -1,0 +1,21 @@
+[package]
+name = "proj5"
+version = "0.1.0"
+edition = "2024"
+description = "WinAPI logging DLL with exported GetInterface (no external crates)"
+publish = false
+
+[lib]
+name = "proj5"
+crate-type = ["cdylib"]
+
+[dependencies]
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+panic = "abort"

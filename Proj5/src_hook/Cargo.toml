@@ -1,0 +1,21 @@
+[package]
+name = "proj5_hook"
+version = "0.1.0"
+edition = "2024"
+description = "WinAPI push/retn hooking DLL (no external crates)"
+publish = false
+
+[lib]
+name = "proj5_hook"
+crate-type = ["cdylib"]
+
+[dependencies]
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+panic = "abort"
