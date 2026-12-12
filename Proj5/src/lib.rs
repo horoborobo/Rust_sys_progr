@@ -21,10 +21,6 @@
 //! Additionally, while the DLL is loaded (from `DllMain` on load) a background
 //! thread writes a "tick" line to `C:\tmp\log.txt` every 5 seconds.
 //!
-//! The module is `no_std`: it does not use the Rust standard library, the
-//! UCRT, the Rust allocator or any external crate. Everything is done with
-//! direct `kernel32.dll` FFI, which keeps the DLL usable from a credential
-//! provider loaded into a restricted host process (e.g. LogonUI).
 
 #![cfg_attr(not(test), no_std)]
 #![allow(non_snake_case)]
@@ -256,9 +252,7 @@ fn format_local_time(time: &SystemTime, out: &mut [u8; 23]) {
 
 /// Appends `length` bytes from `data` to the log file as one line (adds CRLF).
 ///
-/// The file is opened and closed per call so that the DLL never holds a handle
-/// across process teardown. Errors are ignored: logging must not crash a host
-/// process such as a credential provider.
+
 unsafe fn append_line(data: *const u8, length: usize) {
     let lock = ptr::addr_of_mut!(WRITE_LOCK);
     unsafe {
